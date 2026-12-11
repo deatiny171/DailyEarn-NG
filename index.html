@@ -1,130 +1,195 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#10251d">
-<title>DailyEarn NG — Free prototype</title>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DailyEarn NG</title>
+
 <style>
-:root{--ink:#14251d;--muted:#718078;--green:#1f8b59;--lime:#d9f36a;--paper:#f5f8f5;--line:#e5ece6;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{background:#10251d;color:white;padding:22px 18px 26px;border-radius:0 0 26px 26px}
-.top{display:flex;align-items:center;justify-content:space-between;max-width:760px;margin:auto}
-.brand{font-weight:850;font-size:20px;letter-spacing:-.5px}.brand span{color:var(--lime)}
-.pill{font-size:11px;color:#d9f36a;border:1px solid #47634f;border-radius:20px;padding:6px 9px}
-.hero{max-width:760px;margin:26px auto 0}.eyebrow{color:#c3d2c7;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-h1{font-size:32px;line-height:1.12;letter-spacing:-1.1px;margin:9px 0}.hero p{color:#c5d1c9;line-height:1.5;margin:0;max-width:440px}
-main{max-width:760px;margin:auto;padding:18px 16px 100px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:-3px}
-.stat,.card{background:white;border:1px solid var(--line);border-radius:17px;padding:16px}
-.stat small,.muted{color:var(--muted)}.stat strong{display:block;font-size:24px;margin-top:5px;letter-spacing:-.6px}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin:25px 2px 12px}
-h2{font-size:18px;margin:0;letter-spacing:-.3px}.section-head span{font-size:12px;color:var(--muted)}
-.services{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.service{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;text-align:left;cursor:pointer;color:var(--ink);min-height:133px}
-.emoji{font-size:25px}.service b{display:block;margin:9px 0 4px}.service small{color:var(--muted);line-height:1.35}
-.task{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.task:last-child{border:0}.task-icon{width:42px;height:42px;border-radius:13px;background:#eff7e7;display:grid;place-items:center;font-size:20px;flex-shrink:0}
-.task-info{flex:1}.task-info b{display:block}.task-info small{color:var(--muted)}
-.tag{font-size:11px;background:#eef6ed;color:#28633f;border-radius:20px;padding:6px 8px;white-space:nowrap}
-.notice{background:#f0f5e8;border:1px solid #e2ebd5;border-radius:14px;padding:13px;font-size:12px;color:#4f624f;line-height:1.5;margin-top:16px}
-button.primary{border:0;border-radius:12px;background:var(--green);color:white;padding:13px 16px;font-weight:750;width:100%;font-size:14px;cursor:pointer}
-button.secondary{border:1px solid var(--line);background:white;color:var(--ink);border-radius:11px;padding:10px 13px;font-weight:650;cursor:pointer}
-nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:9px 10px calc(9px + env(safe-area-inset-bottom));z-index:5}
-.navinner{width:100%;max-width:600px;display:flex;justify-content:space-around}
-nav button{border:0;background:none;color:var(--muted);font-size:11px;padding:5px 13px;cursor:pointer}nav button.active{color:var(--green);font-weight:800}
-nav i{display:block;font-style:normal;font-size:19px;margin-bottom:2px}
-.view{display:none}.view.active{display:block}
-label{font-size:13px;font-weight:700;display:block;margin:13px 0 6px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #dce5dd;border-radius:11px;font:inherit;background:white;color:var(--ink)}
-textarea{min-height:88px;resize:vertical}
-.form-card{background:white;border:1px solid var(--line);border-radius:17px;padding:17px}
-.success{display:none;background:#edf8ee;color:#23613b;border-radius:12px;padding:12px;margin-top:12px;font-size:13px}
-footer{text-align:center;color:#89958e;font-size:11px;padding:20px 0}
-@media(min-width:600px){.services{grid-template-columns:repeat(4,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+
+*{box-sizing:border-box}
+
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172033}
+
+header{background:#102b50;color:white;padding:25px 20px}
+
+header h1{margin:0;font-size:28px}
+
+header p{color:#d7e6f7}
+
+main{max-width:760px;margin:25px auto;padding:15px}
+
+.card{background:white;padding:22px;border-radius:16px;margin-bottom:18px;box-shadow:0 4px 15px #0000000d}
+
+h2{margin-top:0}
+
+button{background:#087b55;color:white;border:0;padding:13px 18px;border-radius:9px;font-weight:bold;font-size:15px}
+
+input,select{width:100%;padding:13px;margin:8px 0 16px;border:1px solid #ccd5df;border-radius:8px;font-size:15px}
+
+.stat{display:inline-block;background:#e9f5ef;padding:15px;border-radius:10px;margin:5px}
+
+.small{font-size:13px;color:#64748b;line-height:1.6}
+
+.hidden{display:none}
+
+.service{padding:13px;background:#f3f6fa;border-radius:9px;margin:9px 0}
+
 </style>
+
 </head>
+
 <body>
+
 <header>
-  <div class="top"><div class="brand">DailyEarn <span>NG</span></div><div class="pill">FREE PROTOTYPE</div></div>
-  <div class="hero">
-    <div class="eyebrow">Your skills can create opportunities</div>
-    <h1>Make your next<br>small win count.</h1>
-    <p>Discover simple digital services, build your skills and connect with people who need your work.</p>
-  </div>
+
+<h1>DailyEarn NG</h1>
+
+<p>Your skills can create opportunities.</p>
+
 </header>
+
 <main>
-  <section id="home" class="view active">
-    <div class="stats">
-      <div class="stat"><small>Demo earnings</small><strong>₦0</strong><small>Not real money</small></div>
-      <div class="stat"><small>Completed jobs</small><strong>0</strong><small>Your progress starts here</small></div>
-    </div>
-    <div class="section-head"><h2>Explore services</h2><span>Pick a skill to try</span></div>
-    <div class="services">
-      <button class="service" onclick="choose('Flyer design')"><span class="emoji">🎨</span><b>Flyer design</b><small>Create posters and business adverts</small></button>
-      <button class="service" onclick="choose('Video editing')"><span class="emoji">🎬</span><b>Video editing</b><small>Edit short social videos</small></button>
-      <button class="service" onclick="choose('Writing & captions')"><span class="emoji">✍️</span><b>Writing & captions</b><small>Write clear social posts</small></button>
-      <button class="service" onclick="choose('Typing & formatting')"><span class="emoji">📝</span><b>Typing</b><small>Format simple documents</small></button>
-    </div>
-    <div class="section-head"><h2>How it works</h2><span>Simple and transparent</span></div>
-    <div class="card">
-      <div class="task"><div class="task-icon">1</div><div class="task-info"><b>Choose a service</b><small>Pick something you can do well.</small></div></div>
-      <div class="task"><div class="task-icon">2</div><div class="task-info"><b>Send a request</b><small>Describe the work you want to offer.</small></div></div>
-      <div class="task"><div class="task-icon">3</div><div class="task-info"><b>Agree safely</b><small>Confirm scope and price before starting.</small></div></div>
-    </div>
-    <div class="notice"><b>Safety first:</b> DailyEarn NG is a demo. It does not currently have real customers, jobs, balances or payments. Never pay a fee to unlock a task, and don't share passwords, one-time codes or bank details with strangers.</div>
-  </section>
 
-  <section id="tasks" class="view">
-    <div class="section-head"><h2>Task ideas</h2><span>Practice opportunities</span></div>
-    <div class="card">
-      <div class="task"><div class="task-icon">🖼️</div><div class="task-info"><b>Design a sample promo flyer</b><small>Practice brief · no customer yet</small></div><span class="tag">Practice</span></div>
-      <div class="task"><div class="task-icon">📱</div><div class="task-info"><b>Edit a 15-second sample clip</b><small>Practice brief · no customer yet</small></div><span class="tag">Practice</span></div>
-      <div class="task"><div class="task-icon">💬</div><div class="task-info"><b>Write 5 product captions</b><small>Practice brief · no customer yet</small></div><span class="tag">Practice</span></div>
-    </div>
-    <div class="notice">These are sample exercises, not paid or verified jobs. We will only publish real tasks after customers and safe payment arrangements are in place.</div>
-  </section>
+<section class="card">
 
-  <section id="request" class="view">
-    <div class="section-head"><h2>Request a service</h2><span>Demo form</span></div>
-    <div class="form-card">
-      <p class="muted" style="font-size:13px;margin-top:0">Tell us what kind of digital work you can offer. This form only shows a local demo confirmation; it does not send your details anywhere.</p>
-      <form id="orderForm">
-        <label for="service">Service</label>
-        <select id="service"><option>Flyer design</option><option>Video editing</option><option>Writing & captions</option><option>Typing & formatting</option></select>
-        <label for="description">What can you do?</label>
-        <textarea id="description" required maxlength="400" placeholder="Example: I can design a simple event flyer using Canva."></textarea>
-        <label for="contact">Contact preference (optional)</label>
-        <select id="contact"><option>Discuss in person with a trusted adult</option><option>Email later (not collected here)</option></select>
-        <p class="muted" style="font-size:11px;line-height:1.4">Don't enter your phone number, address, bank details or private information in this demo.</p>
-        <button class="primary" type="submit">Preview my request</button>
-      </form>
-      <div id="success" class="success">Request preview created on this page. Nothing was sent or saved.</div>
-    </div>
-  </section>
+<h2>Make your next small win count.</h2>
 
-  <section id="profile" class="view">
-    <div class="section-head"><h2>Your progress</h2><span>Demo profile</span></div>
-    <div class="card">
-      <div style="font-size:34px">🌱</div><h2 style="margin:8px 0">New creator</h2><p class="muted" style="font-size:13px">Build a portfolio with practice samples before offering services.</p>
-      <div class="task"><div class="task-info"><b>Portfolio samples</b><small>0 added in this demo</small></div><span class="tag">0 / 3</span></div>
-      <div class="task"><div class="task-info"><b>Verified jobs</b><small>No live jobs yet</small></div><span class="tag">0</span></div>
-      <div class="task"><div class="task-info"><b>Available balance</b><small>Demo only</small></div><b>₦0</b></div>
-    </div>
-    <div class="notice">To launch a real platform, we'll need secure accounts, privacy protections, moderation, customer verification and a compliant payment provider. We won't collect sensitive data in this prototype.</div>
-  </section>
-  <footer>DailyEarn NG · Early prototype · No real payments</footer>
+<p>Discover digital services, develop useful skills and connect with people who need your work.</p>
+
+<button onclick="showRegister()">Create an account</button>
+
+</section>
+
+<section class="card hidden" id="register">
+
+<h2>Join DailyEarn NG</h2>
+
+<p>Create a demo profile preview.</p>
+
+<form onsubmit="previewAccount(event)">
+
+<label>Display name</label>
+
+<input id="displayName" placeholder="Choose a display name" required>
+
+<label>Account type</label>
+
+<select id="accountType">
+
+<option>Freelancer</option>
+
+<option>Customer</option>
+
+<option>Both</option>
+
+</select>
+
+<button type="submit">Preview my profile</button>
+
+</form>
+
+<p class="small">Prototype only. Do not enter real personal information or passwords. No account is created or saved.</p>
+
+<div id="preview"></div>
+
+</section>
+
+<section class="card">
+
+<h2>Explore services</h2>
+
+<div class="service">🎨 Flyer and graphic design</div>
+
+<div class="service">🎬 Video editing</div>
+
+<div class="service">✍️ Writing and captions</div>
+
+<div class="service">⌨️ Typing and document formatting</div>
+
+</section>
+
+<section class="card">
+
+<h2>Demo dashboard</h2>
+
+<div class="stat"><strong>₦0</strong><br>Demo earnings</div>
+
+<div class="stat"><strong>0</strong><br>Completed jobs</div>
+
+<p class="small">These are demonstration figures, not real earnings or payments.</p>
+
+</section>
+
+<section class="card">
+
+<h2>How it works</h2>
+
+<p>1. Explore services and skills.</p>
+
+<p>2. Build a profile preview.</p>
+
+<p>3. In a future secure version, customers and freelancers can connect through verified jobs.</p>
+
+</section>
+
+<section class="card">
+
+<h2>Our safety promise</h2>
+
+<p class="small">This is an early prototype. It has no real accounts, job orders, payment system or withdrawals. Never pay an upfront fee to unlock a job. A real launch will require secure registration, privacy protections and payment arrangements.</p>
+
+</section>
+
+<footer class="small">© 2026 DailyEarn NG · Prototype</footer>
+
 </main>
-<nav><div class="navinner">
-  <button class="active" onclick="show('home',this)"><i>⌂</i>Home</button>
-  <button onclick="show('tasks',this)"><i>▤</i>Tasks</button>
-  <button onclick="show('request',this)"><i>＋</i>Request</button>
-  <button onclick="show('profile',this)"><i>◉</i>Profile</button>
-</div></nav>
+
 <script>
-function show(id,btn){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
-function choose(name){document.getElementById('service').value=name;show('request',document.querySelectorAll('nav button')[2]);}
-document.getElementById('orderForm').addEventListener('submit',function(e){e.preventDefault();document.getElementById('success').style.display='block';});
+
+function showRegister(){
+
+document.getElementById('register').classList.remove('hidden');
+
+document.getElementById('register').scrollIntoView({behavior:'smooth'});
+
+}
+
+function previewAccount(event){
+
+event.preventDefault();
+
+const name=document.getElementById('displayName').value;
+
+const type=document.getElementById('accountType').value;
+
+document.getElementById('preview').innerHTML=
+
+'<p><strong>Profile preview:</strong> '+escapeText(name)+
+
+' — '+escapeText(type)+
+
+'</p><p class="small">Preview only. No account was created and no information was saved.</p>';
+
+}
+
+function escapeText(value){
+
+const div=document.createElement('div');
+
+div.textContent=value;
+
+return div.innerHTML;
+
+}
+
 </script>
+
 </body>
+
 </html>
