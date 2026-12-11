@@ -1,195 +1,76 @@
+
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DailyEarn NG</title>
-
 <style>
-
-*{box-sizing:border-box}
-
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172033}
-
-header{background:#102b50;color:white;padding:25px 20px}
-
-header h1{margin:0;font-size:28px}
-
-header p{color:#d7e6f7}
-
-main{max-width:760px;margin:25px auto;padding:15px}
-
-.card{background:white;padding:22px;border-radius:16px;margin-bottom:18px;box-shadow:0 4px 15px #0000000d}
-
-h2{margin-top:0}
-
-button{background:#087b55;color:white;border:0;padding:13px 18px;border-radius:9px;font-weight:bold;font-size:15px}
-
-input,select{width:100%;padding:13px;margin:8px 0 16px;border:1px solid #ccd5df;border-radius:8px;font-size:15px}
-
-.stat{display:inline-block;background:#e9f5ef;padding:15px;border-radius:10px;margin:5px}
-
-.small{font-size:13px;color:#64748b;line-height:1.6}
-
-.hidden{display:none}
-
-.service{padding:13px;background:#f3f6fa;border-radius:9px;margin:9px 0}
-
+body{font-family:Arial;background:#f3f6fa;margin:0;color:#172033}
+header{background:#102b50;color:white;padding:25px}
+main{padding:18px;max-width:600px;margin:auto}
+.card{background:white;padding:20px;margin:15px 0;border-radius:14px}
+input,select{display:block;width:100%;padding:13px;margin:12px 0;box-sizing:border-box}
+button{background:#087b55;color:white;border:0;padding:14px;border-radius:8px}
+#result{margin-top:15px;padding:12px;background:#e9f5ef;border-radius:8px}
 </style>
-
 </head>
-
 <body>
-
 <header>
-
 <h1>DailyEarn NG</h1>
-
 <p>Your skills can create opportunities.</p>
-
 </header>
-
 <main>
-
-<section class="card">
-
+<div class="card">
 <h2>Make your next small win count.</h2>
+<p>Explore digital services and build your skills.</p>
+<button onclick="document.getElementById('signup').hidden=false">Create an account</button>
+</div>
 
-<p>Discover digital services, develop useful skills and connect with people who need your work.</p>
-
-<button onclick="showRegister()">Create an account</button>
-
-</section>
-
-<section class="card hidden" id="register">
-
-<h2>Join DailyEarn NG</h2>
-
-<p>Create a demo profile preview.</p>
-
-<form onsubmit="previewAccount(event)">
-
+<div class="card" id="signup" hidden>
+<h2>Registration preview</h2>
 <label>Display name</label>
-
-<input id="displayName" placeholder="Choose a display name" required>
-
+<input id="name" placeholder="Choose a nickname">
 <label>Account type</label>
-
-<select id="accountType">
-
+<select id="type">
 <option>Freelancer</option>
-
 <option>Customer</option>
-
 <option>Both</option>
-
 </select>
+<button type="button" onclick="showPreview()">Preview my profile</button>
+<div id="result" hidden></div>
+</div>
 
-<button type="submit">Preview my profile</button>
-
-</form>
-
-<p class="small">Prototype only. Do not enter real personal information or passwords. No account is created or saved.</p>
-
-<div id="preview"></div>
-
-</section>
-
-<section class="card">
-
+<div class="card">
 <h2>Explore services</h2>
+<p>🎨 Flyer design</p>
+<p>🎬 Video editing</p>
+<p>✍️ Writing and captions</p>
+<p>⌨️ Typing services</p>
+</div>
 
-<div class="service">🎨 Flyer and graphic design</div>
-
-<div class="service">🎬 Video editing</div>
-
-<div class="service">✍️ Writing and captions</div>
-
-<div class="service">⌨️ Typing and document formatting</div>
-
-</section>
-
-<section class="card">
-
+<div class="card">
 <h2>Demo dashboard</h2>
+<p>Demo earnings: ₦0</p>
+<p>Completed jobs: 0</p>
+<p>This is not real money.</p>
+</div>
 
-<div class="stat"><strong>₦0</strong><br>Demo earnings</div>
-
-<div class="stat"><strong>0</strong><br>Completed jobs</div>
-
-<p class="small">These are demonstration figures, not real earnings or payments.</p>
-
-</section>
-
-<section class="card">
-
-<h2>How it works</h2>
-
-<p>1. Explore services and skills.</p>
-
-<p>2. Build a profile preview.</p>
-
-<p>3. In a future secure version, customers and freelancers can connect through verified jobs.</p>
-
-</section>
-
-<section class="card">
-
-<h2>Our safety promise</h2>
-
-<p class="small">This is an early prototype. It has no real accounts, job orders, payment system or withdrawals. Never pay an upfront fee to unlock a job. A real launch will require secure registration, privacy protections and payment arrangements.</p>
-
-</section>
-
-<footer class="small">© 2026 DailyEarn NG · Prototype</footer>
-
+<div class="card">
+<h2>Safety notice</h2>
+<p>This is a prototype. No real accounts, jobs, payments or withdrawals exist yet. Do not enter real personal or banking information.</p>
+</div>
 </main>
-
 <script>
-
-function showRegister(){
-
-document.getElementById('register').classList.remove('hidden');
-
-document.getElementById('register').scrollIntoView({behavior:'smooth'});
-
+function showPreview(){
+var name=document.getElementById('name').value.trim();
+var type=document.getElementById('type').value;
+var result=document.getElementById('result');
+result.textContent=name ?
+'Profile preview: '+name+' — '+type+'. No account was created or information saved.' :
+'Please enter a nickname first.';
+result.hidden=false;
 }
-
-function previewAccount(event){
-
-event.preventDefault();
-
-const name=document.getElementById('displayName').value;
-
-const type=document.getElementById('accountType').value;
-
-document.getElementById('preview').innerHTML=
-
-'<p><strong>Profile preview:</strong> '+escapeText(name)+
-
-' — '+escapeText(type)+
-
-'</p><p class="small">Preview only. No account was created and no information was saved.</p>';
-
-}
-
-function escapeText(value){
-
-const div=document.createElement('div');
-
-div.textContent=value;
-
-return div.innerHTML;
-
-}
-
 </script>
-
 </body>
-
 </html>
